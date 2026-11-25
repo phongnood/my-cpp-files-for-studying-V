@@ -15,7 +15,25 @@ bool binary_search(int a[], int l, int r, int x) { // manual code //vất a[] đ
     return false;
 }
 
-int pos(long long a[], int l, int r, long long x) { // tìm số lớn hơn x(muốn nhỏ hơn thì thay a[m] < x và chuyển r thành l tự suy)
+int pos1(int a[], int l, int r, int x) {
+    int res = -1;
+    while (l<=r) {
+        int m = (l+r)/2;
+        if (a[m]==x) {
+            res = m;
+            r = m-1;
+        }
+        else if (a[m]<x) {
+            l = m+1;
+        }
+        else {
+            r = m - 1;
+        }
+    }
+    return res;
+}
+
+int posUN(long long a[], int l, int r, long long x) { // tìm số lớn hơn x(muốn nhỏ hơn thì thay a[m] < x và chuyển r thành l tự suy)
     int res = -1;
     while (l <= r) {
         int m = (l+r)/2;
