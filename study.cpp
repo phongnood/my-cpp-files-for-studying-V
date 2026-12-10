@@ -2,40 +2,36 @@
 
 #define endl '\n'
 
+// int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
+// int dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
 using namespace std;
 const int MOD = 1000000007;
-long long a[1000005];
-long long b[1000005];
-
+int a[10000005];
+int b[10000005];
 
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
     cout.tie(NULL);
-    int n,m;cin>>n>>m;
-    for (int i = 0;i<n;i++) {
-        cin>>a[i];
-    }
-    for (int i = 0;i<m;i++) {
-        cin>>b[i];
-    }
-    int i = 0, j =0;
-    int count = 0;
-    sort(a,a+n);
-    sort(b,b+m);
-    while (i < n && j < m) {
-        if (abs(a[i] - b[j]) <= 1) {
-            count++;
-            i++;j++;
-        }
-        else {
-            int tmp = min(a[i],b[j]);
-            if (tmp == b[j]) j++;
-            else i++;
+    long long n,m;cin>>n>>m;
+    for (int i = 0;i<n;i++) cin>>a[i];
+    for (int i = 0;i<m;i++) cin>>b[i];
+    int i = 0,j = 0;
+    while(i<n && j<m) {
+        if (a[i] <= b[j]) {
+            cout << a[i] << ' '; i++;
+        } else {
+            cout << b[j] <<' ';
+            j++;
         }
     }
-    cout << count << endl;
+    while (i<n) {
+        cout << a[i] << ' ';
+        i++;
+    }       
+    while (j<m) {
+        cout << b[j] << ' '; 
+        j++;
+    }
     return 0;
 }
-
-  

@@ -140,6 +140,35 @@ bool isFibonacci(long long value) { //kiểm tra xem có phải là giá trị f
     //purpose: dùng để kiểm tra xem giá trị nào đó có thuộc giá trị fibonacci không
 }
 
+long long power(long long a, long long b, long long c) { //luỹ thừa nhị phân (BINARY Power)
+    long long res = 1;
+    a%=c;
+    while(b) {
+        if (b&1) res = res*a%c;
+        a = a*a%c;
+        b >>= 1;
+    }
+    return res;
+}
+const int maxN = 1e6;
+int p[1000005];
+
+void sangnt() { //sàng nguyên tố (eratostheness)
+    //bước 1: coi tất cả các số từ 0 đến N là số nguyên tố
+    for (int i = 0;i<=maxN;i++) {
+        p[i] = 1;
+    }
+    //bước 2: sàng
+    p[0] = 0; p[1] =0;
+    for (int i = 2;i<=sqrt(maxN);i++) { // hoac long long i ; i * i <= maxN
+        if (p[i]==1) {
+            //sinh ra các bội của i <= maxN
+            for(long long j = 1ll* i*i;j<=maxN;j+=i) {
+                p[j] = 0;
+            }
+        }
+    }
+}
 
 int main(){
 	ios_base::sync_with_stdio(false);
