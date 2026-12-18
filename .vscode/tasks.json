@@ -2,16 +2,15 @@
     "tasks": [
         {
             "type": "cppbuild",
-            "label": "C/C++: g++ build active file",
-            "command": "/usr/bin/g++",
+            "label": "C/C++: g++.exe build active file",
+            "command": "C:\\msys64\\ucrt64\\bin",
             "args": [
                 "-fdiagnostics-color=always",
-                "-std=c++20",
-                "-O2",
                 "-g",
                 "${file}",
+                "-std=c++20",
                 "-o",
-                "${fileDirname}/build/${fileBasenameNoExtension}"
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
             "options": {
                 "cwd": "${fileDirname}"
