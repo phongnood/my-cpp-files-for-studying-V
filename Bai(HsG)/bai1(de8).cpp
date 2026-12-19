@@ -2,8 +2,8 @@
 
 using namespace std;
 const int MOD = 1e9 + 7;
-const int MAXN = 1e6+5;
-long long prime[MAXN];
+const int MAXN = 1e6;
+long long prime[1000005];
 void sang() {
     for (int i = 0;i<=MAXN;i++){
         prime[i]=1;
@@ -43,7 +43,8 @@ int main() {
     long long k,d;cin>>k>>d;
     long long count = 0;
     for (int i = 1;i<=k;i++) {
-        if(prime[getsum(i)] && rev(i,d)) cout<<i<<' ';
+        if(prime[getsum(i)] && rev(i,d)) count++;
     }
+    cout<<count;
     return 0;
 }
